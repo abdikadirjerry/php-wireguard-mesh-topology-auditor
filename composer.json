@@ -1,0 +1,17 @@
+{
+  "name": "abdikadir/php-wireguard-mesh-topology-auditor",
+  "description": "Stateless, database-free PHP 8 WireGuard VPN Mesh Topology & Cryptokey-Routing Auditor",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.2"
+  },
+  "scripts": {
+    "test": [
+      "php tests/test_cidr_and_keys.php",
+      "php tests/test_auditor.php",
+      "php tests/test_edge_cases.php"
+    ],
+    "serve": "php -S 127.0.0.1:8090 -t public"
+  }
+}
