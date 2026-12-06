@@ -19,14 +19,14 @@ final class CidrMath
         }
 
         if (str_contains($trimmed, ':')) {$parts = explode('/', $trimmed, 2);$ip = $parts[0];$prefix = isset($parts[1]) ? (int)$parts[1] : 128;
-            if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) === false || $prefix < 0 \vert{}\vert{}$prefix > 128) {
+            if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) === false || $prefix < 0 |{}|{}$prefix > 128) {
                 return null;
             }
             return ['network' => 0, 'mask' => 0, 'prefix' => $prefix, 'is_ipv6' => true];
         }
 
         $parts = explode('/', $trimmed, 2);$ip = $parts[0];$prefix = isset($parts[1]) ? (int)$parts[1] : 32;
-        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) === false || $prefix < 0 \vert{}\vert{}$prefix > 32) {
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) === false || $prefix < 0 |{}|{}$prefix > 32) {
             return null;
         }
 
@@ -49,7 +49,7 @@ final class CidrMath
     {
         $a = self::parseCidr($cidrA);
         $b = self::parseCidr($cidrB);
-        if ($a === null \vert{}\vert{}$b === null || $a['is_ipv6'] \vert{}\vert{}$b['is_ipv6']) {
+        if ($a === null |{}|{}$b === null || $a['is_ipv6'] |{}|{}$b['is_ipv6']) {
             return false;
         }
         $minPrefix = min($a['prefix'], $b['prefix']);$sharedMask = $minPrefix === 0 ? 0 : ((0xFFFFFFFF << (32 -$minPrefix)) & 0xFFFFFFFF);
@@ -59,7 +59,7 @@ final class CidrMath
     public static function isValidBase64Key(string $key): bool
     {
         $trimmed = trim($key);
-        if (strlen($trimmed) !== 44 \vert{}\vert{} !str_ends_with($trimmed, '=')) {
+        if (strlen($trimmed) !== 44 |{}|{} !str_ends_with($trimmed, '=')) {
             return false;
         }
         $decoded = base64_decode($trimmed, true);
