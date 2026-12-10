@@ -14,7 +14,7 @@ final class ConfigParser
     public static function parseBundle(string $rawText): array
     {
         $blocks = preg_split('/^#\s*---\s*NODE:\s*(.+?)\s*---\s*$/m', $rawText, -1, PREG_SPLIT_DELIM_CAPTURE);
-        if ($blocks === false |{}|{} count($blocks) <= 1) {
+        if ($blocks === false || count($blocks) <= 1) {
             return [self::parseSingleNode('wg0-primary', $rawText)];
         }
 
